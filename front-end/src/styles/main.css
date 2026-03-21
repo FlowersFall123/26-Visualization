@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== 全局基础样式 ===== */
+@layer base {
+  html {
+    font-family: 'Noto Serif SC', serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F5F0E6;
+    color: #1F2326;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
+    letter-spacing: 0.05em;
+  }
+
+  * { box-sizing: border-box; }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #EAE4D8; }
+  ::-webkit-scrollbar-thumb { background: #B08D57; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #8B6B4A; }
+}
+
+/* ===== 性能优化 ===== */
+@layer base {
+  /* 减少重排重绘 */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* GPU 加速 */
+  .gpu-accelerate {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* 防止闪烁 */
+  img, video {
+    backface-visibility: hidden;
+  }
+
+  /* 主容器优化 */
+  main {
+    contain: layout style paint;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+
+  /* 侧边栏优化 */
+  aside {
+    contain: layout style paint;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+
+  /* 禁用不必要的动画 */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ===== 组件样式 ===== */
+@layer components {
+  .card {
+    @apply bg-white/70 backdrop-blur-sm rounded-sm border border-[#D9D2C5] shadow-card;
+  }
+  .card-dark {
+    @apply bg-[#2F3437] text-[#F5F0E6] rounded-sm border border-[#3F4547];
+  }
+  .section-block {
+    @apply p-6 md:p-8;
+  }
+  .chart-wrapper {
+    @apply relative bg-white/50 rounded-sm border border-[#D9D2C5] p-4;
+  }
+  .tag {
+    @apply inline-flex items-center px-2.5 py-0.5 text-xs font-mono tracking-wider;
+    border: 1px solid;
+  }
+  .tag-vermilion { @apply tag text-[#A63A32] border-[#A63A32]/40 bg-[#A63A32]/5; }
+  .tag-gold      { @apply tag text-[#B08D57] border-[#B08D57]/40 bg-[#B08D57]/5; }
+  .tag-sage      { @apply tag text-[#5E6B65] border-[#5E6B65]/40 bg-[#5E6B65]/5; }
+  .metric-card   { @apply card p-5 flex flex-col gap-1; }
+  .page-title    { @apply text-3xl md:text-4xl font-display text-[#1F2326] tracking-widest; }
+  .page-subtitle { @apply text-sm md:text-base text-[#6E6255] font-sans tracking-wider mt-2; }
+  .section-title { @apply text-xl md:text-2xl font-display text-[#1F2326] tracking-wide; }
+  .section-desc  { @apply text-sm text-[#6E6255] leading-relaxed; }
+  .axis-line     { @apply w-px bg-gradient-to-b from-transparent via-[#B08D57]/40 to-transparent; }
+  .divider       { @apply border-t border-[#D9D2C5]; }
+  .divider-gold  { @apply border-t border-[#B08D57]/30; }
+  .stat-number   { @apply font-mono text-3xl font-medium text-[#A63A32]; }
+  .nav-link {
+    @apply flex items-center gap-2 px-3 py-2 text-sm font-sans tracking-wider
+           text-[#6E6255] hover:text-[#1F2326] transition-colors duration-200
+           border-l-2 border-transparent hover:border-[#B08D57];
+  }
+  .nav-link-active {
+    @apply flex items-center gap-2 px-3 py-2 text-sm font-sans tracking-wider
+           text-[#1F2326] border-l-2 border-[#A63A32] bg-[#A63A32]/5;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-[#A63A32] text-[#F5F0E6]
+           text-sm tracking-wider font-sans hover:bg-[#A63A32]/90 transition-colors duration-200;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 border border-[#1F2326]/20 text-[#1F2326]
+           text-sm tracking-wider font-sans hover:border-[#1F2326]/40 hover:bg-[#EAE4D8]
+           transition-colors duration-200;
+  }
+}
+
+/* ===== ECharts 全局样式 ===== */
+.echarts { font-family: 'Noto Serif SC', serif !important; }
+
+/* ===== 路由过渡 ===== */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* ===== CSS 变量 ===== */
+:root {
+  --color-paper: #F5F0E6;
+  --color-paper-alt: #EAE4D8;
+  --color-ink: #1F2326;
+  --color-ink-light: #6E6255;
+  --color-ink-dark: #2F3437;
+  --color-vermilion: #A63A32;
+  --color-gold: #B08D57;
+  --color-wood: #8B6B4A;
+  --color-sage: #5E6B65;
+  --color-border: #D9D2C5;
+}

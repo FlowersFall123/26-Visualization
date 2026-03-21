@@ -1,0 +1,36 @@
+{
+  "name": "siheyuan-visualization",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vueuse/core": "^10.9.0",
+    "@vueuse/motion": "^2.1.0",
+    "echarts": "^5.4.3",
+    "gsap": "^3.12.5",
+    "lucide-vue-next": "^0.378.0",
+    "pinia": "^2.1.7",
+    "three": "^0.163.0",
+    "vue": "^3.4.0",
+    "vue-echarts": "^6.6.9",
+    "vue-router": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@types/three": "^0.163.0",
+    "@vitejs/plugin-vue": "^5.0.4",
+    "@vitejs/plugin-vue-jsx": "^5.1.5",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "terser": "^5.46.1",
+    "typescript": "^5.4.0",
+    "vite": "^6.4.1",
+    "vite-plugin-vue-devtools": "^8.1.0"
+  }
+}
