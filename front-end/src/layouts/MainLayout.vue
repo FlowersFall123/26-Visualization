@@ -2,9 +2,11 @@
   <div class="flex min-h-screen bg-paper" :style="{ '--sidebar-width': sidebarOpen ? '224px' : '56px' }">
     <!-- 侧边导航 -->
     <aside
-      class="fixed left-0 top-0 h-full z-40 flex flex-col"
+      class="sidebar-shell fixed left-0 top-0 h-full z-40 flex flex-col"
       :class="sidebarOpen ? 'w-56' : 'w-14'"
-      style="background:#F0EAD8; border-right:1px solid #D9D2C5; contain: layout style paint; backface-visibility: hidden; transform: translateZ(0); transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);"
+      style="background:#F0EAD8; border-right:1px solid #D9D2C5; contain: layout style paint; backface-visibility: hidden; transform: translateZ(0);"
+      @mouseenter="handleSidebarEnter"
+      @mouseleave="handleSidebarLeave"
     >
       <!-- Logo区域 -->
       <div class="flex items-center gap-2 px-3 py-5 border-b border-[#D9D2C5] flex-shrink-0">
@@ -12,12 +14,14 @@
              style="background:#A63A32;">
           <span class="text-[#F5F0E6] text-xs font-display">院</span>
         </div>
-        <Transition name="fade" mode="out-in">
-          <div v-if="sidebarOpen" class="overflow-hidden">
-            <p class="text-xs font-display text-ink leading-tight">北京四合院</p>
-            <p class="text-[10px] text-ink-light">中华传统建筑</p>
-          </div>
-        </Transition>
+        <div
+          class="sidebar-copy overflow-hidden"
+          :class="{ 'sidebar-copy-open': sidebarOpen }"
+
+        >
+          <p class="text-xs font-display text-ink leading-tight whitespace-nowrap">北京四合院</p>
+          <p class="text-[10px] text-ink-light whitespace-nowrap">中华传统建筑</p>
+        </div>
       </div>
 
       <!-- 导航列表 -->
@@ -36,7 +40,13 @@
             :title="item.label"
           >
             <span class="flex-shrink-0 text-base" style="width:20px; text-align:center;">{{ item.emoji }}</span>
-            <span v-if="sidebarOpen" class="truncate text-xs">{{ item.label }}</span>
+            <span
+              class="sidebar-label truncate text-xs"
+              :class="{ 'sidebar-label-open': sidebarOpen }"
+
+            >
+              {{ item.label }}
+            </span>
           </button>
         </RouterLink>
       </nav>
@@ -44,38 +54,13 @@
       <!-- 分割线 -->
       <div class="h-px bg-[#D9D2C5] my-2" />
 
-      <!-- 大屏快捷键 -->
-      <RouterLink
-        to="/dashboard"
-        custom
-        v-slot="{ isActive, navigate }"
-      >
-        <button
-          @click="navigate"
-          :class="isActive ? 'nav-link-active' : 'nav-link'"
-          class="w-full text-left mx-2 mb-2 px-2 py-2 rounded-sm border border-[#D9D2C5] hover:border-[#A63A32] transition-colors"
-          title="可视化大屏"
-        >
-          <span class="flex-shrink-0 text-base" style="width:20px; text-align:center;">📊</span>
-          <span v-if="sidebarOpen" class="truncate text-xs font-semibold">大屏展示</span>
-        </button>
-      </RouterLink>
-
-      <!-- 底部折叠按钮 -->
-      <button
-        @click="toggleSidebar"
-        class="flex items-center justify-center py-3 border-t border-[#D9D2C5] text-ink-light hover:text-ink transition-colors flex-shrink-0"
-        style="backface-visibility: hidden; transform: translateZ(0);"
-      >
-        <span class="text-sm transition-transform duration-300" :style="{ transform: sidebarOpen ? 'rotateZ(0deg)' : 'rotateZ(180deg)' }">◀</span>
-      </button>
     </aside>
 
     <!-- 主内容区 -->
     <main
       class="flex-1 min-h-screen"
       style="contain: layout style paint; backface-visibility: hidden; transform: translateZ(0); padding-left: 0;"
-      :style="{ marginLeft: sidebarOpen ? '224px' : '56px', transition: 'none' }"
+      :style="{ marginLeft: sidebarOpen ? '224px' : '56px' }"
     >
       <slot />
     </main>
@@ -83,13 +68,62 @@
 </template>
 
 <script setup lang="ts">
+import { onBeforeUnmount } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useAppStore } from '@/stores/appStore'
 import { storeToRefs } from 'pinia'
 
 const store = useAppStore()
 const { sidebarOpen } = storeToRefs(store)
-const { toggleSidebar } = store
+const { setSidebarOpen } = store
+
+const OPEN_DELAY_MS = 80
+const CLOSE_DELAY_MS = 140
+
+let openTimer: ReturnType<typeof setTimeout> | null = null
+let closeTimer: ReturnType<typeof setTimeout> | null = null
+
+function clearTimer(timer: ReturnType<typeof setTimeout> | null) {
+  if (timer) {
+    clearTimeout(timer)
+  }
+}
+
+function clearAllTimers() {
+  clearTimer(openTimer)
+  clearTimer(closeTimer)
+  openTimer = null
+  closeTimer = null
+}
+
+function handleSidebarEnter() {
+  clearTimer(closeTimer)
+  closeTimer = null
+
+  if (sidebarOpen.value) {
+    return
+  }
+
+  clearTimer(openTimer)
+  openTimer = setTimeout(() => {
+    setSidebarOpen(true)
+    openTimer = null
+  }, OPEN_DELAY_MS)
+}
+
+function handleSidebarLeave() {
+  clearTimer(openTimer)
+  openTimer = null
+  clearTimer(closeTimer)
+  closeTimer = setTimeout(() => {
+    setSidebarOpen(false)
+    closeTimer = null
+  }, CLOSE_DELAY_MS)
+}
+
+onBeforeUnmount(() => {
+  clearAllTimers()
+})
 
 const navItems = [
   { id: 'home',         label: '总　览',     path: '/',             emoji: '⊙' },
@@ -111,13 +145,43 @@ const navItems = [
   @apply flex items-center gap-2 px-3 py-2 text-ink font-semibold bg-[#E9DFCF] border-l-2 border-[#A63A32];
 }
 
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.2s ease;
+.sidebar-shell {
+  overflow: hidden;
+  will-change: width;
+  transition: width 420ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 420ms ease;
 }
 
-.fade-enter-from,
-.fade-leave-to {
+.sidebar-shell:hover {
+  box-shadow: 10px 0 30px rgba(77, 58, 39, 0.08);
+}
+
+main {
+  will-change: margin-left;
+  transition: margin-left 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sidebar-copy,
+.sidebar-label {
+  max-width: 0;
   opacity: 0;
+  transform: translateX(-14px) scale(0.98);
+  transition:
+    max-width 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease,
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sidebar-copy-open {
+  max-width: 140px;
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  transition-delay: 40ms, 130ms, 40ms;
+}
+
+.sidebar-label-open {
+  max-width: 96px;
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  transition-delay: 70ms, 160ms, 70ms;
 }
 </style>
