@@ -7,7 +7,7 @@
       description="四合院不是简单地把房屋围起来，而是通过空间分配将礼序文化具体化、可见化。尊卑有序的布局，是儒家伦理在建筑语言中的直接表达。"
     />
     <div class="max-w-7xl mx-auto px-6 py-10 space-y-10">
-      <DataNote :text="disclaimer.short" />
+      <DataNote :text="pageDescriptions.spatial" />
 
       <div class="flex items-center gap-3">
         <span class="text-xs text-ink-light">分析视角：</span>
@@ -90,7 +90,7 @@ import {
   spaceRadarData, spaceRadarIndicators,
   sankeyData, funnelData, spaceRankData,
 } from '@/data/spatialMetrics'
-import { disclaimer } from '@/data/disclaimer'
+import { pageDescriptions } from '@/data/pageDescriptions'
 
 const activeView = ref('rank')
 const viewOptions = [

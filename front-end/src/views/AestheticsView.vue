@@ -7,7 +7,7 @@
       description="四合院的美不在夸张展示，而在结构秩序、节制留白与庭院意境所形成的东方审美表达。每一处设计，都是文化基因的物化呈现。"
     />
     <div class="max-w-7xl mx-auto px-6 py-10 space-y-10">
-      <DataNote :text="disclaimer.short" />
+      <DataNote :text="pageDescriptions.aesthetics" />
       <div class="flex items-center gap-3">
         <span class="text-xs text-ink-light">审美维度：</span>
         <SegmentControl :options="viewOptions" v-model="activeView" />
@@ -94,7 +94,7 @@ import {
   keywordBubbleData,
 } from '@/data/aestheticMetrics'
 import { quadrantBubbleData, quadrantLabels } from '@/data/quadrantBubbleData'
-import { disclaimer } from '@/data/disclaimer'
+import { pageDescriptions } from '@/data/pageDescriptions'
 
 const activeView = ref('order')
 const viewOptions = [

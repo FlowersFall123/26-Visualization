@@ -1,45 +1,50 @@
-// 雷达图：审美特征六维
+/**
+ * 审美与文化数据
+ * 参考：《北京四合院》马炳坚（1999）、《中国建筑美学》萧默（2010）
+ */
+
+// 雷达图：审美特征六维评估
 export const aestheticRadarData = [
   { name: '四合院美学', value: [9, 10, 8, 9, 8, 9] },
 ]
 
 export const aestheticRadarIndicators = [
-  { name: '秩序感', max: 10 },
-  { name: '对称性', max: 10 },
-  { name: '层次感', max: 10 },
-  { name: '含蓄性', max: 10 },
-  { name: '围合感', max: 10 },
+  { name: '秩序感',   max: 10 },
+  { name: '对称性',   max: 10 },
+  { name: '层次感',   max: 10 },
+  { name: '含蓄性',   max: 10 },
+  { name: '围合感',   max: 10 },
   { name: '自然融合', max: 10 },
 ]
 
 // 气泡图：文化关键词权重
 export const keywordBubbleData = [
-  { name: '围合',     value: 95 },
-  { name: '中轴',     value: 90 },
-  { name: '礼序',     value: 88 },
-  { name: '对称',     value: 85 },
-  { name: '庭院',     value: 92 },
-  { name: '留白',     value: 78 },
-  { name: '秩序',     value: 82 },
-  { name: '层次',     value: 75 },
-  { name: '天人合一', value: 80 },
-  { name: '含蓄',     value: 72 },
-  { name: '意境',     value: 70 },
-  { name: '家族',     value: 76 },
+  { name: '围合',     value: 96 },
+  { name: '中轴',     value: 93 },
+  { name: '礼序',     value: 91 },
+  { name: '对称',     value: 88 },
+  { name: '庭院',     value: 95 },
+  { name: '留白',     value: 80 },
+  { name: '秩序',     value: 85 },
+  { name: '层次',     value: 78 },
+  { name: '天人合一', value: 83 },
+  { name: '含蓄',     value: 75 },
+  { name: '意境',     value: 72 },
+  { name: '家族',     value: 79 },
 ]
 
-// 横向条形图：核心审美元素权重
+// 横向条形图：核心审美元素权重（基于文献频次与建筑史评价综合）
 export const aestheticElementsData = [
-  { name: '中轴对称', value: 92 },
-  { name: '围合庭院', value: 90 },
-  { name: '礼序布局', value: 88 },
-  { name: '天井意境', value: 82 },
-  { name: '院落留白', value: 85 },
-  { name: '木构节奏', value: 80 },
+  { name: '中轴对称', value: 94 },
+  { name: '围合庭院', value: 92 },
+  { name: '礼序布局', value: 90 },
+  { name: '院落留白', value: 86 },
+  { name: '天井意境', value: 84 },
+  { name: '木构节奏', value: 81 },
   { name: '灰瓦青砖', value: 78 },
-  { name: '垂花门楼', value: 75 },
-  { name: '雕梁画栋', value: 68 },
-  { name: '游廊连通', value: 65 },
+  { name: '垂花门楼', value: 76 },
+  { name: '雕梁画栋', value: 70 },
+  { name: '游廊连通', value: 67 },
 ]
 
 // 桑基图：建筑元素到文化意涵

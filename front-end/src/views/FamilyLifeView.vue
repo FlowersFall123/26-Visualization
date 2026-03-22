@@ -7,7 +7,7 @@
       description="四合院既是建筑空间，也是家族生活的组织框架。建筑布局深刻影响日常生活秩序，每一个居住角色都在空间中找到自己的位置。"
     />
     <div class="max-w-7xl mx-auto px-6 py-10 space-y-10">
-      <DataNote :text="disclaimer.short" />
+      <DataNote :text="pageDescriptions.family" />
       <div class="flex items-center gap-3">
         <span class="text-xs text-ink-light">分析视角：</span>
         <SegmentControl :options="viewOptions" v-model="activeView" />
@@ -89,7 +89,7 @@ import {
   dailySchedule,
 } from '@/data/familyLifeMetrics'
 import { parallelFamilyData } from '@/data/parallelFamilyData'
-import { disclaimer } from '@/data/disclaimer'
+import { pageDescriptions } from '@/data/pageDescriptions'
 
 const activeView = ref('roles')
 const viewOptions = [

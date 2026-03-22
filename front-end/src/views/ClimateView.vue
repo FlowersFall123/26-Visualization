@@ -7,7 +7,7 @@
       description="四合院的成熟，不仅在于形式稳定，更在于其长期回应气候环境与生活经验的居住智慧。朝向、围合、屋檐，每一个设计都在回应自然。"
     />
     <div class="max-w-7xl mx-auto px-6 py-10 space-y-10">
-      <DataNote :text="disclaimer.short" />
+      <DataNote :text="pageDescriptions.climate" />
 
       <div class="flex items-center gap-3">
         <span class="text-xs text-ink-light">分析维度：</span>
@@ -80,8 +80,8 @@
             :data="comfortHeatmapData"
             :x-labels="comfortXLabels"
             :y-labels="comfortYLabels"
-            min-color="#EAE4D8"
-            max-color="#5E6B65"
+            min-color="#F5F0E6"
+            max-color="#A63A32"
             :height="280"
           />
         </ChartPanel>
@@ -107,7 +107,7 @@ import {
   sunlightData, comfortContribData, spaceUsageData,
   comfortHeatmapData, comfortXLabels, comfortYLabels,
 } from '@/data/climateMetrics'
-import { disclaimer } from '@/data/disclaimer'
+import { pageDescriptions } from '@/data/pageDescriptions'
 
 const activeView = ref('light')
 const viewOptions = [

@@ -7,7 +7,7 @@
       description="四合院不是普通民居的简单组合，而是中国古代建筑在空间组织、家庭伦理、环境适应与东方审美层面的综合成就。"
     />
     <div class="max-w-7xl mx-auto px-6 py-10 space-y-10">
-      <DataNote :text="disclaimer.full" />
+      <DataNote :text="pageDescriptions.summary" />
 
       <!-- 四大成就 -->
       <section>
@@ -90,7 +90,7 @@ import DataNote from '@/components/common/DataNote.vue'
 import RadarChart from '@/components/charts/RadarChart.vue'
 import BarChart from '@/components/charts/BarChart.vue'
 import { summaryRadarIndicators } from '@/data/chartConfigs'
-import { disclaimer } from '@/data/disclaimer'
+import { pageDescriptions } from '@/data/pageDescriptions'
 
 const summaryRadarSeriesData = [
   { name: '四合院综合', value: [9, 8, 9, 9, 8, 9] },

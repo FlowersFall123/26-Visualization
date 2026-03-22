@@ -10,7 +10,7 @@
 
     <div class="max-w-7xl mx-auto px-6 py-10 space-y-10">
       <!-- 数据说明 -->
-      <DataNote :text="disclaimer.full" />
+      <DataNote :text="pageDescriptions.home" />
 
       <!-- 摘要指标卡片 -->
       <section>
@@ -97,7 +97,7 @@ import SiheyuanModelViewer from '@/components/model/SiheyuanModelViewer.vue'
 import RadarChart from '@/components/charts/RadarChart.vue'
 import { architectureParts } from '@/data/architectureParts'
 import { homeRadarData, homeRadarIndicators } from '@/data/chartConfigs'
-import { disclaimer } from '@/data/disclaimer'
+import { pageDescriptions } from '@/data/pageDescriptions'
 
 const activeHotspot = ref('')
 

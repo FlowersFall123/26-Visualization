@@ -11,6 +11,7 @@ const router = createRouter({
     { path: '/family',      name: 'family',        component: () => import('@/views/FamilyLifeView.vue') },
     { path: '/aesthetics',  name: 'aesthetics',    component: () => import('@/views/AestheticsView.vue') },
     { path: '/summary',     name: 'summary',       component: () => import('@/views/SummaryView.vue') },
+    { path: '/dashboard',   name: 'dashboard',     component: () => import('@/components/dashboard/DashboardScreen.vue') },
   ],
   scrollBehavior() {
     return { top: 0 }

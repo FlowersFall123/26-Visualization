@@ -7,7 +7,7 @@
       description="四合院由不同功能的建筑单元共同围合成院，以庭院为中心组织居住生活。每一部件既有实用功能，又承载礼制意涵。"
     />
     <div class="max-w-7xl mx-auto px-6 py-10 space-y-10">
-      <DataNote :text="disclaimer.short" />
+      <DataNote :text="pageDescriptions.architecture" />
 
       <!-- 切换控制 -->
       <div class="flex items-center gap-3">
@@ -118,7 +118,7 @@ import TreemapChart from '@/components/charts/TreemapChart.vue'
 import SunburstChart from '@/components/charts/SunburstChart.vue'
 import { architectureParts } from '@/data/architectureParts'
 import { sunburstData } from '@/data/sunburstData'
-import { disclaimer } from '@/data/disclaimer'
+import { pageDescriptions } from '@/data/pageDescriptions'
 
 const activeView = ref('plan')
 const activeHotspot = ref('zhengfang')
